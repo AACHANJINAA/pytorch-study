@@ -6,7 +6,8 @@ PyTorch + CUDA 3주 학습용 폴더. 목표는 PyTorch 학습 루프를 직접 
 - 기간: 3주 (0일차 세팅 + 21일), 하루 3~4시간 (PyTorch 2~3시간, CUDA 1시간)
 - 1주차: PyTorch 기초(Tensor, autograd, 학습 루프, MNIST) + CUDA 기초(스레드/블록, 벡터 덧셈, 행렬 곱)
 - 2주차: CNN(CIFAR-10, 전이학습) + CUDA 심화(공유 메모리, reduction, Nsight) + PyTorch C++/CUDA extension
-- 3주차: 미니 프로젝트(스타일 트랜스퍼 또는 이미지 디노이징) + 일부 연산을 직접 만든 CUDA 커널로 교체 + mixed precision
+- 3주차: 미니 프로젝트(스타일 트랜스퍼 또는 이미지 디노이징) + 일부 연산을 직접 만든 CUDA 커널로 교체 + mixed precision + C++ 추론
+- 방향: 기초는 Python, C++은 커스텀 CUDA 연산과 C++ 엔진에서 추론하는 쪽으로 (자세한 건 STUDY_PLAN.md의 "방향")
 
 ## 진행 상황
 
@@ -14,7 +15,9 @@ PyTorch + CUDA 3주 학습용 폴더. 목표는 PyTorch 학습 루프를 직접 
 - [x] numpy, matplotlib, jupyter, tensorboard 설치
 - [x] 폴더를 `C:\Users\ckswl\Desktop\GITHUB\pytorch-study`로 이동 후 가상환경 재구성, GPU 재확인
 - [ ] 0일차 남은 것: CUDA Toolkit 12.8+, Visual Studio C++ 워크로드
-- [ ] 1주차 Day 1 시작
+- [x] GitHub 연결, `.gitignore` 작성
+- [x] 튜토리얼 1~3번 (텐서, Dataset/DataLoader, 변형) — 2026-11-13
+- [ ] 튜토리얼 4~7번 (신경망, autograd, 학습 루프, 저장/불러오기)
 
 ## 환경
 

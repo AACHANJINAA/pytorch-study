@@ -20,6 +20,35 @@
 - 매주 일요일은 밀린 과제를 채우는 버퍼로 쓴다.
 - 하루 끝에 배운 것과 막힌 점을 3줄로 기록한다 (나중에 README와 면접 답변 재료가 된다).
 
+## 방향 (2026-11-13 정함)
+
+기초는 Python으로 끝내고, C++은 "C++로 학습하기"가 아니라 **"커스텀 CUDA 연산"과 "학습한 모델을 C++ 엔진에 붙이기"** 쪽으로 간다.
+
+- 이유: 모델을 짜고 학습시키는 건 현업도 거의 Python. 게임·그래픽스 회사가 원하는 건 학습된 모델을 C++ 엔진에서 빠르게 돌리는 사람이고, 여기서 C++ / D3D / OpenGL 경험이 차별점이 된다.
+- 기준 교재: [PyTorch 한국어 튜토리얼](https://tutorials.pytorch.kr/) — "파이토치(PyTorch) 기본 익히기" 0~7번
+
+| 단계 | 내용 | 계획상 위치 |
+| --- | --- | --- |
+| 1. 기초 (Python) | 튜토리얼 0~7번: 텐서 → Dataset/DataLoader → 변형 → 신경망 → autograd → 학습 루프 → 저장/불러오기. FashionMNIST 학습을 처음부터 끝까지 돌린다 | 1주차 |
+| 2. C++/CUDA 확장 | 직접 짠 CUDA 커널을 PyTorch 연산으로 붙이기 ("Custom C++ and CUDA Extensions") | 2주차 Day 13~14 |
+| 3. C++ 추론 | 학습한 모델을 ONNX 등으로 내보내서 C++ 프로그램 / D3D·OpenGL 렌더러 안에서 추론 | 3주차 Day 20 |
+
+우선순위 낮춤 (필요해지면 그때)
+
+- C++ 프론트엔드(LibTorch로 C++에서 학습까지 하기): 실무에서 학습을 C++로 하는 경우가 드물다
+- NLP, 오디오, 강화학습 튜토리얼: 지금 목표(그래픽스 + GPU)와 거리가 있다. 비전/이미지 쪽만 따라간다
+
+### 튜토리얼 진도
+
+- [x] 0. 빠른 시작 (영상 「파이토치 한번에 끝내기」로 전체 훑어봄)
+- [x] 1. 텐서 → `py/01_/01_Tensor.py`
+- [x] 2. Dataset과 DataLoader → `py/02_Data/`
+- [x] 3. 변형(Transform) → `py/03_Transform/03_Transform.py`
+- [ ] 4. 신경망 모델 구성하기
+- [ ] 5. 자동 미분
+- [ ] 6. 최적화 단계 (학습 루프)
+- [ ] 7. 모델 저장하고 불러오기
+
 ## 0일차: 환경 세팅
 
 GPU가 PyTorch와 CUDA 양쪽에서 인식되는 것까지 확인하면 끝이다.
@@ -32,7 +61,7 @@ GPU가 PyTorch와 CUDA 양쪽에서 인식되는 것까지 확인하면 끝이�
 - [ ] CUDA Toolkit 12.8 이상 설치, `nvcc --version` 확인
 - [ ] Visual Studio (C++ 데스크톱 개발) 설치 — CUDA 빌드와 PyTorch extension에 필요
 - [ ] CUDA 샘플(deviceQuery, vectorAdd) 빌드 후 실행
-- [ ] GitHub 저장소 연결, `.gitignore` 작성
+- [x] GitHub 저장소 연결, `.gitignore` 작성
 
 ## 1주차: 기초 (Day 1~7)
 
@@ -41,7 +70,7 @@ GPU가 PyTorch와 CUDA 양쪽에서 인식되는 것까지 확인하면 끝이�
 **Day 1 — Python/NumPy + Tensor**
 
 - [ ] PyTorch: Python 문법(리스트, 클래스, 리스트 컴프리헨션), NumPy 배열 연산
-- [ ] PyTorch: Tensor 생성, shape/dtype, 인덱싱, broadcasting, `.to("cuda")`
+- [x] PyTorch: Tensor 생성, shape/dtype, 인덱싱, broadcasting, `.to("cuda")`
 - [ ] CUDA: 호스트/디바이스 개념, `__global__` 함수로 Hello World 커널
 
 **Day 2 — autograd**
@@ -59,7 +88,7 @@ GPU가 PyTorch와 CUDA 양쪽에서 인식되는 것까지 확인하면 끝이�
 **Day 4 — nn.Module + DataLoader**
 
 - [ ] PyTorch: `nn.Module` 상속으로 MLP 만들기
-- [ ] PyTorch: torchvision MNIST + DataLoader(batch, shuffle)
+- [x] PyTorch: torchvision MNIST + DataLoader(batch, shuffle) — FashionMNIST로 진행
 - [ ] CUDA: 에러 체크 매크로, `cudaDeviceSynchronize`, cudaEvent로 시간 측정
 
 **Day 5 — MNIST 완성**
@@ -152,8 +181,10 @@ GPU가 PyTorch와 CUDA 양쪽에서 인식되는 것까지 확인하면 끝이�
 - [ ] FP32 vs mixed precision: 학습 시간, VRAM 사용량, 결과 품질 비교
 - [ ] (선택) `torch.compile` 적용 전후 비교
 
-**Day 20 — 데모**
+**Day 20 — 데모 + C++ 추론**
 
+- [ ] 학습한 모델을 ONNX로 내보내기 (`torch.onnx.export`), Python에서 ONNX Runtime 결과가 PyTorch와 같은지 확인
+- [ ] C++ 프로그램에서 ONNX Runtime으로 같은 모델 추론 (가능하면 D3D/OpenGL 렌더러 텍스처에 결과 표시)
 - [ ] 이미지 넣으면 결과 나오는 추론 스크립트 (선택: Gradio 웹 데모)
 - [ ] 전/후 비교 이미지 제작
 
